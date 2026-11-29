@@ -1,0 +1,6 @@
+/data/wishes.json
+/data/wishes.json.*.tmp
+.vercel
+.env
+.env.local
+.env.*.local

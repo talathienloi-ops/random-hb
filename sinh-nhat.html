@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Chúc mừng sinh nhật</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#ffe9f0}
+body{font-family:'Baloo 2',system-ui,sans-serif;color:#6b3f63;touch-action:none}
+#app{position:relative;width:100%;max-width:480px;height:100%;margin:auto;overflow:hidden;background:linear-gradient(170deg,#ffe3ee,#efe4ff 55%,#dff3ff);transition:filter .8s}
+#sky,#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:20}
+#night{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#6a4a8a,#2c1f4a 75%);opacity:0;transition:opacity 1.2s}
+#app.dark #night{opacity:1}
+.scene{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;opacity:0;visibility:hidden;transform:translateY(40px) scale(.96);transition:opacity .8s,transform .8s cubic-bezier(.2,1.2,.4,1),visibility 0s .8s}
+.scene.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s .25s,transform .9s .25s cubic-bezier(.2,1.2,.4,1)}
+h1,h2{font-weight:800;line-height:1.25}
+h2{font-size:clamp(24px,7.4vw,32px)}
+.script{font-family:'Dancing Script',cursive;color:#e0588a}
+.hint{margin-top:26px;font-size:17px;font-weight:700;opacity:.8;animation:breathe 1.8s ease-in-out infinite;min-height:28px}
+@keyframes breathe{50%{transform:translateY(-5px);opacity:.45}}
+@keyframes float{50%{transform:translateY(-14px) rotate(2deg)}}
+
+/* 1. envelope */
+#envWrap{margin-top:120px;animation:float 3.4s ease-in-out infinite}
+#env{position:relative;width:min(74vw,290px);aspect-ratio:3/2;cursor:pointer;perspective:800px}
+#env .back{position:absolute;inset:0;border-radius:16px;background:#f48fb1;box-shadow:0 22px 34px #b0608030}
+#env .paper{position:absolute;left:7%;right:7%;top:8%;height:84%;border-radius:10px;background:#fffdf8;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .9s .55s cubic-bezier(.2,1.3,.4,1)}
+#env .paper b{font-size:19px}
+#env .paper span{font-size:30px}
+#env .front{position:absolute;inset:0;z-index:3;border-radius:16px;overflow:hidden}
+#env .front i{position:absolute;inset:0;background:#ffb3cb;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+#env .front i+i{background:#ffc4d8;clip-path:polygon(0 100%,50% 45%,100% 100%)}
+#env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:#f9a1bf;clip-path:polygon(0 0,100% 0,50% 100%);z-index:4;transform-origin:top;transition:transform .6s ease,z-index 0s .3s}
+#env .seal{position:absolute;left:50%;top:57%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#e0588a;z-index:5;display:grid;place-items:center;color:#fff;font-size:28px;box-shadow:0 0 0 0 #e0588a77;animation:pulse 1.6s infinite;transition:opacity .3s,transform .3s}
+@keyframes pulse{to{box-shadow:0 0 0 20px #e0588a00}}
+#env.open .flap{transform:rotateX(180deg);z-index:1}
+#env.open .seal{opacity:0;transform:scale(1.8);animation:none}
+#env.open .paper{transform:translateY(-72%) rotate(-3deg)}
+
+/* 2. cake */
+#cake{position:relative;width:280px;height:260px;margin-top:34px}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:20px 20px 14px 14px}
+.tier::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;border-radius:20px 20px 0 0;background:radial-gradient(circle at 14px 20px,#fff7fa 14px,transparent 15px) 0 0/28px 36px repeat-x,linear-gradient(#fff7fa 20px,transparent 20px)}
+.t1{bottom:16px;width:240px;height:96px;background:#ffa9c6}
+.t2{bottom:108px;width:176px;height:76px;background:#c9b2f5}
+.plate{position:absolute;bottom:0;left:0;width:100%;height:22px;border-radius:50%;background:#fff;box-shadow:0 10px 22px #0003}
+.dots{position:absolute;bottom:22px;left:14px;right:14px;height:12px;background:radial-gradient(circle,#fff 5px,transparent 6px) 0 0/26px 12px}
+.candle{position:absolute;bottom:176px;width:44px;height:104px;margin-left:-22px;cursor:pointer}
+.candle::after{content:"";position:absolute;left:17px;bottom:0;width:10px;height:52px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 6px,#7fd0e8 6px 12px)}
+.flame{position:absolute;left:13px;bottom:57px;width:18px;height:28px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff 10%,#ffe36e 35%,#ff9a3c 75%);box-shadow:0 0 18px 7px #ffc85a99;transform-origin:bottom;animation:flick .22s ease-in-out infinite alternate;transition:opacity .25s}
+@keyframes flick{from{transform:scale(1,.94) rotate(-4deg)}to{transform:scale(.92,1.08) rotate(4deg)}}
+.candle.out .flame{animation:none;opacity:0}
+.smoke{position:absolute;left:18px;bottom:60px;width:8px;height:8px;border-radius:50%;background:#ddd;opacity:0;pointer-events:none}
+.candle.out .smoke{animation:smoke 1.6s ease-out forwards}
+@keyframes smoke{0%{opacity:.8}100%{opacity:0;transform:translate(14px,-70px) scale(3.5)}}
+
+/* balloon */
+#balloon{position:relative;width:170px;height:290px;margin-top:30px;cursor:pointer;touch-action:none}
+#bwrap{position:absolute;left:0;top:30px;width:170px;height:200px;transform:scale(var(--k,.6));transform-origin:50% 100%}
+#bsway{width:100%;height:100%;animation:float 3.2s ease-in-out infinite}
+#balloon.holding #bsway{animation:shake .12s linear infinite}
+@keyframes shake{25%{transform:translateX(-2px) rotate(-1deg)}75%{transform:translateX(2px) rotate(1deg)}}
+.skin{position:absolute;inset:0;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;background:radial-gradient(circle at 32% 28%,#fff 0 6%,#ffc2d8 20%,#ff7fab 75%);box-shadow:inset -14px -18px 30px #d6477c55,0 18px 30px #b0608030;display:grid;place-items:center;color:#fff;font-size:54px}
+.skin::after{content:"";position:absolute;bottom:-13px;left:50%;margin-left:-11px;border:11px solid transparent;border-top:0;border-bottom:16px solid #f26d9c}
+#string{position:absolute;left:84px;top:240px;width:2px;height:60px;background:#b98aa8}
+#balloon.pop #bwrap,#balloon.pop #string{opacity:0}
+#hello{position:absolute;left:-60px;right:-60px;top:90px;font-size:30px;font-weight:800;opacity:0;transform:scale(.4);transition:.7s cubic-bezier(.2,1.5,.4,1)}
+#hello span{display:block;font-size:46px}
+#balloon.pop #hello{opacity:1;transform:none}
+
+/* wish note */
+#s2.on{justify-content:flex-start;padding-top:max(48px,9vh)}
+#s2,#s3{color:#fff1f7}
+#note{width:100%;max-width:320px;margin-top:22px;padding:18px 18px 12px;border-radius:22px;background:#fffdf8;box-shadow:0 0 40px #ffd9ec66;cursor:grab;touch-action:none;transition:transform .35s,opacity .35s}
+#note.drag{transition:none}
+#wish{display:block;width:100%;height:132px;border:0;outline:0;resize:none;background:repeating-linear-gradient(transparent 0 32px,#f6c6d8 32px 33px);font:700 18px/33px 'Baloo 2',system-ui,sans-serif;color:#6b3f63;user-select:text;-webkit-user-select:text;touch-action:pan-y}
+#grip{padding-top:12px;color:#e0588a;font-weight:700;font-size:15px;line-height:1.3}
+#grip b{display:block;font-size:24px;animation:breathe 1.4s ease-in-out infinite}
+#note.nope{animation:shake .12s linear 4}
+#note.sent{transition:transform 1.5s cubic-bezier(.5,-.2,.7,.4),opacity 1.5s ease-in;transform:translateY(-75vh) scale(.04) rotate(25deg)!important;opacity:0;box-shadow:0 0 120px 60px #fff3b0}
+
+/* 4. wishes */
+#card{width:100%;max-width:340px;background:#fffdf8ee;border-radius:28px;padding:28px 22px;box-shadow:0 24px 50px #8050902b;border:3px dashed #ffbdd2}
+#card h1{font-size:clamp(34px,11vw,46px)}
+#card p{font-size:18px;line-height:1.55;margin-top:12px;opacity:0;transform:translateY(16px);transition:.7s}
+#s5.on #card p{opacity:1;transform:none}
+#s5.on p:nth-of-type(2){transition-delay:1.5s}#s5.on p:nth-of-type(3){transition-delay:2.3s}#s5.on p:nth-of-type(1){transition-delay:.7s}
+.sign{font-size:26px!important;text-align:right}
+@media (max-height:640px){#envWrap{margin-top:130px!important}#balloon{transform:scale(.85);margin:0}#wish{height:99px}#s2.on{padding-top:24px}#cake{transform:scale(.82);margin:0}#card p{font-size:16px}}
+@media (prefers-reduced-motion:reduce){#envWrap,#bsway,.hint,#grip b{animation:none}}
+</style>
+</head>
+<body>
+<main id="app">
+  <div id="night"></div>
+  <canvas id="sky"></canvas>
+
+  <section class="scene on" id="s1">
+    <h2>Psst… có điều bất ngờ<br>trong quả bóng này</h2>
+    <div id="balloon" tabindex="0" aria-label="Nhấn giữ để thổi bóng">
+      <div id="string"></div>
+      <div id="bwrap"><div id="bsway"><div class="skin">♥</div></div></div>
+      <div id="hello">Chào em<span class="script" data-name></span></div>
+    </div>
+    <p class="hint" id="h1">Nhấn và giữ để thổi bóng</p>
+  </section>
+
+  <section class="scene" id="s2">
+    <h2>Nghĩ thật kỹ,<br>rồi viết điều ước nhé</h2>
+    <div id="note">
+      <textarea id="wish" maxlength="120" enterkeyhint="send" aria-label="Điều ước của bạn"></textarea>
+      <div id="grip"><b>↑</b>Vuốt tờ giấy lên để gửi điều ước</div>
+    </div>
+    <p class="hint" id="hw" aria-live="polite"></p>
+  </section>
+
+  <section class="scene" id="s3">
+    <h2 id="t2">Giờ thì<br>thổi nến nào!</h2>
+    <div id="cake">
+      <div class="plate"></div><div class="tier t1"><div class="dots"></div></div><div class="tier t2"><div class="dots"></div></div>
+    </div>
+    <p class="hint" id="h2">Vuốt ngang qua những ngọn lửa</p>
+  </section>
+
+  <section class="scene" id="s4">
+    <h2>Còn một lá thư<br>dành cho em</h2>
+    <div id="envWrap"><div id="env" tabindex="0" aria-label="Mở phong thư">
+      <div class="back"></div>
+      <div class="paper"><b>Thư gửi riêng cho</b><span class="script" data-name></span></div>
+      <div class="front"><i></i><i></i></div>
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+    </div></div>
+    <p class="hint" id="h4">Chạm vào phong thư nhé</p>
+  </section>
+
+  <section class="scene" id="s5">
+    <div id="card">
+      <h1 class="script">Chúc mừng<br>sinh nhật!</h1>
+      <h2 data-name></h2>
+      <p id="w1"></p><p id="w2"></p>
+      <p class="sign script" id="from"></p>
+    </div>
+  </section>
+  <canvas id="fx"></canvas>
+</main>
+<script>
+/* ===== SỬA NỘI DUNG Ở ĐÂY ===== */
+const CONFIG = {
+  name: "Linh",
+  wish1: "Chúc em tuổi mới thật nhiều niềm vui, luôn khỏe mạnh và cười thật tươi.",
+  wish2: "Mong mọi điều em vừa ước đều dần thành sự thật. Cảm ơn em vì đã nhận món quà này!",
+  from: "N",
+  candles: 5
+};
+/* ============================== */
+const $=s=>document.querySelector(s), app=$('#app');
+document.querySelectorAll('[data-name]').forEach(e=>e.textContent=CONFIG.name);
+$('#w1').textContent=CONFIG.wish1; $('#w2').textContent=CONFIG.wish2; $('#from').textContent=CONFIG.from;
+const go=n=>{document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id==='s'+n));app.classList.toggle('dark',n===2||n===3)};
+
+/* particles: floating background + confetti */
+const sky=$('#sky'), fx=$('#fx'), bg=sky.getContext('2d'), cx=fx.getContext('2d');
+let W=0,H=0,bits=[];
+const COLORS=['#ff7fab','#ffd45e','#7cc6e4','#b99cf2','#8fdcb0'];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const motes=Array.from({length:34},()=>({x:Math.random(),y:Math.random(),r:rnd(2,9),v:rnd(.012,.04),c:COLORS[Math.random()*5|0],p:rnd(0,6)}));
+function size(){W=app.clientWidth;H=app.clientHeight;const d=Math.min(devicePixelRatio||1,2);[sky,fx].forEach(c=>{c.width=W*d;c.height=H*d;c.getContext('2d').setTransform(d,0,0,d,0,0)})}
+new ResizeObserver(size).observe(app); size();
+function heart(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.9);c.bezierCurveTo(x-s*1.6,y-s*.1,x-s*.7,y-s*1.2,x,y-s*.35);c.bezierCurveTo(x+s*.7,y-s*1.2,x+s*1.6,y-s*.1,x,y+s*.9);c.fill()}
+function burst(x,y,n,power=1){for(let i=0;i<n;i++){const a=rnd(0,6.283),s=rnd(80,420)*power;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-220*power,r:rnd(4,9),a,spin:rnd(-9,9),c:COLORS[i%5],h:i%4===0,life:rnd(1.6,3)})}}
+let last=0;
+function tick(t){
+  const dt=Math.min((t-last)/1000||0,.033);last=t;
+  bg.clearRect(0,0,W,H);cx.clearRect(0,0,W,H);
+  motes.forEach((m,i)=>{m.y-=m.v*dt;if(m.y<-.03)m.y=1.03;const x=m.x*W+Math.sin(t/900+m.p)*14,y=m.y*H;bg.globalAlpha=.4+.25*Math.sin(t/500+m.p);bg.fillStyle=m.c;if(i%3===0)heart(bg,x,y,m.r);else{bg.beginPath();bg.arc(x,y,m.r*.55,0,7);bg.fill()}});
+  bits=bits.filter(b=>(b.life-=dt)>0&&b.y<H+30);
+  bits.forEach(b=>{b.vy+=520*dt;b.vx*=.97;b.vy*=.985;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.spin*dt;cx.save();cx.globalAlpha=Math.min(1,b.life);cx.translate(b.x,b.y);cx.rotate(b.a);cx.fillStyle=b.c;if(b.h)heart(cx,0,0,b.r);else cx.fillRect(-b.r/2,-b.r,b.r,b.r*1.7);cx.restore()});
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+const pos=e=>{const r=app.getBoundingClientRect(),k=r.width/app.clientWidth||1;return[(e.clientX-r.left)/k,(e.clientY-r.top)/k]};
+const onKey=(el,fn)=>el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')fn()});
+
+/* 1. balloon: press and hold to inflate */
+const balloon=$('#balloon'),bwrap=$('#bwrap');let holding=false,air=0,popped=false,prev=0;
+function inflate(t){
+  const dt=Math.min((t-prev)/1000||0,.05);prev=t;
+  if(!popped){
+    air=Math.max(0,Math.min(1,air+(holding?dt/2:-dt/3)));
+    bwrap.style.setProperty('--k',.6+air*.65);
+    if(air>=1)pop();
+  }
+  if(!popped)requestAnimationFrame(inflate);
+}
+requestAnimationFrame(inflate);
+function pop(){
+  if(popped)return;popped=true;balloon.classList.remove('holding');balloon.classList.add('pop');$('#h1').textContent='';
+  navigator.vibrate&&navigator.vibrate(60);burst(W/2,H*.5,150,1.15);setTimeout(()=>go(2),2800);
+}
+const hold=v=>{if(popped)return;holding=v;balloon.classList.toggle('holding',v);$('#h1').textContent=v?'Giữ tiếp nào…':'Nhấn và giữ để thổi bóng'};
+balloon.addEventListener('pointerdown',e=>{balloon.setPointerCapture(e.pointerId);hold(true)});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>balloon.addEventListener(n,()=>hold(false)));
+balloon.addEventListener('contextmenu',e=>e.preventDefault());
+onKey(balloon,pop);
+
+/* 2. write a wish, swipe the note up to send. */
+const note=$('#note'),wish=$('#wish');let ny=null,sent=false,sending=false;
+async function sendWish(){
+  if(sent||sending)return;
+  const text=wish.value.trim();
+  if(!text){note.style.transform='';note.classList.remove('nope');void note.offsetWidth;note.classList.add('nope');$('#hw').textContent='Viết điều ước trước đã nhé';return}
+  sending=true;$('#hw').textContent='Đang gửi điều ước…';
+  try{
+    const response=await fetch('/api/wishes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({wish:text})});
+    if(!response.ok)throw new Error('Wish submission failed: '+response.status);
+  }catch(error){
+    console.error(error);sending=false;$('#hw').textContent='Chưa gửi được điều ước. Kiểm tra kết nối rồi thử lại nhé.';
+    return;
+  }
+  sent=true;wish.blur();wish.readOnly=true;scrollTo(0,0);$('#hw').textContent='';note.classList.remove('nope');note.classList.add('sent');
+  setTimeout(()=>{$('#hw').textContent='Điều ước đã bay lên trời ✨';burst(W/2,H*.14,60,.6)},1300);
+  setTimeout(()=>go(3),3400);
+}
+wish.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();sendWish()}});
+wish.addEventListener('input',()=>{if(!sending)$('#hw').textContent=''});
+note.addEventListener('pointerdown',e=>{if(e.target===wish||sent)return;ny=e.clientY;note.classList.remove('nope');note.classList.add('drag');note.setPointerCapture(e.pointerId)});
+note.addEventListener('pointermove',e=>{if(ny===null)return;note.style.transform=`translateY(${Math.min(0,e.clientY-ny)}px)`});
+function release(e){if(ny===null)return;const d=e.clientY-ny;ny=null;note.classList.remove('drag');if(e.type==='pointerup'&&d<-60)sendWish();if(!sent)note.style.transform=''}
+note.addEventListener('pointerup',release);note.addEventListener('pointercancel',release);
+
+/* 3. candles: swipe across or touch each flame */
+const cake=$('#cake');
+for(let i=0;i<CONFIG.candles;i++){const c=document.createElement('div');c.className='candle';const f=CONFIG.candles>1?i/(CONFIG.candles-1):.5;c.style.left=(75+f*130)+'px';c.style.marginBottom=(i%2?8:0)+'px';c.innerHTML='<div class="flame"></div><div class="smoke"></div>';c.tabIndex=0;onKey(c,()=>snuff(c));cake.appendChild(c)}
+let done=false;
+function snuff(c){
+  if(done||!c.classList.contains('candle')||c.classList.contains('out'))return;
+  c.classList.add('out');navigator.vibrate&&navigator.vibrate(18);
+  const left=cake.querySelectorAll('.candle:not(.out)').length;
+  $('#h2').textContent=left?'Còn '+left+' ngọn nến nữa':'';
+  if(!left){done=true;setTimeout(()=>{$('#t2').innerHTML='Mong điều ước<br>sẽ thành thật ✨';app.classList.remove('dark');burst(W/2,H*.45,110)},700);setTimeout(()=>go(4),3200)}
+}
+function sweep(e){if(!$('#s3').classList.contains('on'))return;const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest('.candle');if(c)snuff(c)}
+addEventListener('pointerdown',sweep);addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)sweep(e)});
+
+/* 4. final envelope */
+const env=$('#env');
+function openEnv(){if(env.classList.contains('open'))return;env.classList.add('open');$('#h4').textContent='';setTimeout(()=>burst(W/2,H*.52,90,.9),800);setTimeout(()=>{go(5);setTimeout(()=>burst(W/2,H*.25,80),600)},3000)}
+env.addEventListener('pointerup',openEnv);onKey(env,openEnv);
+
+/* 5. tap anywhere for confetti */
+app.addEventListener('pointerdown',e=>{if($('#s5').classList.contains('on'))burst(...pos(e),36,.7)});
+</script>
+</body>
+</html>

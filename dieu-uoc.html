@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Điều ước đã nhận</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;padding:32px 16px;min-height:100vh;background:linear-gradient(170deg,#ffe3ee,#efe4ff 55%,#dff3ff);font:500 17px 'Baloo 2',system-ui,sans-serif;color:#6b3f63}
+    main{width:100%;max-width:680px;margin:0 auto}
+    header,.wish,.login{background:#fffdf8ed;border:2px dashed #ffbdd2;border-radius:22px;box-shadow:0 12px 30px #80509020}
+    header,.login{padding:24px;text-align:center}
+    h1{margin:0;font-size:clamp(28px,7vw,40px);line-height:1.2}
+    header p{margin:8px 0 0;opacity:.8}
+    .login{margin-top:18px}
+    label{display:block;margin:10px auto;text-align:left;max-width:360px;font-weight:700}
+    input,button{width:100%;padding:11px 12px;border:1px solid #dcb4cb;border-radius:10px;font:inherit}
+    button{max-width:360px;margin-top:8px;background:#e0588a;color:white;border:0;font-weight:700;cursor:pointer}
+    #error{color:#a32652}
+    ol{display:grid;gap:14px;padding:0;list-style:none}
+    .wish{padding:18px 20px}
+    .wish p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+    time{display:block;margin-top:8px;font-size:14px;opacity:.65}
+    #results{margin-top:18px}
+    #empty{text-align:center;padding:26px;background:#fffdf8ed;border-radius:22px}
+    a{display:inline-block;margin-top:18px;color:#a33f73;font-weight:700}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>✨ Những điều ước đã nhận ✨</h1>
+      <p id="count" aria-live="polite"></p>
+    </header>
+    <form class="login" id="loginForm">
+      <h2>Đăng nhập quản trị</h2>
+      <label>Tên đăng nhập
+        <input name="username" autocomplete="username" required>
+      </label>
+      <label>Mật khẩu
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit">Xem điều ước</button>
+      <p id="error" role="alert"></p>
+    </form>
+    <section id="results" hidden>
+      <ol id="list"></ol>
+      <p id="empty" hidden>Chưa có điều ước nào được gửi đến.</p>
+    </section>
+    <a href="/">← Quay lại trang sinh nhật</a>
+  </main>
+  <script>
+    const form = document.querySelector('#loginForm');
+    const error = document.querySelector('#error');
+    let authorization = '';
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const username = form.elements.username.value;
+      const password = form.elements.password.value;
+      const credentials = new TextEncoder().encode(`${username}:${password}`);
+      const binary = Array.from(credentials, byte => String.fromCharCode(byte)).join('');
+      authorization = `Basic ${btoa(binary)}`;
+      form.elements.password.value = '';
+      error.textContent = '';
+      try {
+        const response = await fetch('/api/wishes', {
+          headers: { Authorization: authorization },
+          cache: 'no-store'
+        });
+        if (response.status === 401) throw new Error('Tên đăng nhập hoặc mật khẩu không đúng.');
+        if (!response.ok) throw new Error('Chưa tải được điều ước. Hãy thử lại sau.');
+        const { wishes } = await response.json();
+        renderWishes(wishes);
+      } catch (reason) {
+        authorization = '';
+        error.textContent = reason.message || 'Đã xảy ra lỗi khi tải điều ước.';
+      }
+    });
+
+    function renderWishes(wishes) {
+      const list = document.querySelector('#list');
+      list.replaceChildren();
+      document.querySelector('#count').textContent = `${wishes.length} điều ước`;
+      document.querySelector('#empty').hidden = wishes.length > 0;
+      document.querySelector('#results').hidden = false;
+      for (const item of wishes) {
+        const entry = document.createElement('li');
+        entry.className = 'wish';
+        const text = document.createElement('p');
+        text.textContent = item.wish;
+        entry.append(text);
+        if (item.createdAt) {
+          const time = document.createElement('time');
+          time.dateTime = item.createdAt;
+          time.textContent = new Intl.DateTimeFormat('vi-VN', {
+            dateStyle: 'medium',
+            timeStyle: 'short'
+          }).format(new Date(item.createdAt));
+          entry.append(time);
+        }
+        list.append(entry);
+      }
+    }
+  </script>
+</body>
+</html>
